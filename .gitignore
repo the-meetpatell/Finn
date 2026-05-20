@@ -1,0 +1,82 @@
+# Dependencies
+node_modules/
+.pnpm-store/
+.pnp.*
+
+# Build output
+dist/
+build/
+out/
+.next/
+.turbo/
+.cache/
+*.tsbuildinfo
+
+# Logs
+*.log
+npm-debug.log*
+pnpm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+
+# Env files (all variants — never commit any env file)
+.env
+.env.*
+!.env.example
+!.env.*.example
+
+# IDE
+.vscode/
+!.vscode/extensions.json
+!.vscode/settings.template.json
+.idea/
+*.swp
+*.swo
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Test output
+coverage/
+.nyc_output/
+playwright-report/
+test-results/
+
+# Local secrets, certificates, credentials — never commit
+*.pem
+*.key
+*.crt
+*.p12
+*.pfx
+secrets/
+credentials/
+service-account*.json
+gcp-key*.json
+gcloud-service-key*.json
+application_default_credentials.json
+adc.json
+
+# Terraform
+*.tfstate
+*.tfstate.*
+.terraform/
+.terraform.lock.hcl
+terraform.tfvars
+*.auto.tfvars
+crash.log
+crash.*.log
+
+# Temporal
+.temporal/
+
+# Local dev
+*.local
+tmp/
+temp/
+.scratch/
+
+# Profile / heap snapshots
+*.cpuprofile
+*.heapprofile
+*.heapsnapshot

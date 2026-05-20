@@ -1,0 +1,16 @@
+# Default reviewer for everything until a security officer is hired.
+*                            @finanshels-founder
+
+# High-sensitivity paths require an extra reviewer.
+/services/identity/          @finanshels-founder @finanshels-security
+/services/policy-engine/     @finanshels-founder @finanshels-security
+/services/banking/           @finanshels-founder @finanshels-security
+/services/tax/               @finanshels-founder @finanshels-security
+/services/audit/             @finanshels-founder @finanshels-security
+/services/ledger/            @finanshels-founder @finanshels-security
+/packages/audit-chain/       @finanshels-founder @finanshels-security
+/infra/                      @finanshels-founder @finanshels-security
+/docs/adrs/                  @finanshels-founder
+/docs/threat-models/         @finanshels-founder @finanshels-security
+/docs/compliance/            @finanshels-founder
+/prompts/                    @finanshels-founder @finanshels-security

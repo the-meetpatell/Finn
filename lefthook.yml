@@ -1,0 +1,31 @@
+# Pre-commit + commit-msg hooks. Mandatory from commit 1.
+# See CONTRIBUTING.md and finn-architecture-plan-v1.md §12.
+
+pre-commit:
+  parallel: true
+  commands:
+    gitleaks:
+      run: gitleaks protect --staged --no-banner --redact
+      fail_text: "Secrets detected. Commit blocked. Rotate any exposed secret immediately."
+    biome-format:
+      glob: "*.{ts,tsx,js,jsx,json,jsonc}"
+      run: pnpm exec biome check --write --no-errors-on-unmatched {staged_files}
+      stage_fixed: true
+    typecheck:
+      glob: "*.{ts,tsx}"
+      run: pnpm exec tsc -p tsconfig.base.json --noEmit
+    test-related:
+      glob: "*.{ts,tsx}"
+      run: pnpm exec vitest related {staged_files} --run --reporter=dot --passWithNoTests
+
+commit-msg:
+  commands:
+    conventional-commits:
+      run: |
+        head -n1 {1} | grep -Eq '^(feat|fix|refactor|docs|test|chore|perf|ci|build|style|revert)(\([a-z0-9/-]+\))?!?: .+$' || {
+          echo "";
+          echo "Commit message must follow Conventional Commits.";
+          echo "Format: <type>(<scope>)?: <subject>";
+          echo "Types: feat|fix|refactor|docs|test|chore|perf|ci|build|style|revert";
+          exit 1;
+        }
