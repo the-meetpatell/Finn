@@ -1,5 +1,5 @@
 # Pre-commit + commit-msg hooks. Mandatory from commit 1.
-# See CONTRIBUTING.md and finn-architecture-plan-v1.md §12.
+# See CONTRIBUTING.md and docs/finn-platform-vision.md §12.
 
 pre-commit:
   parallel: true
@@ -13,7 +13,7 @@ pre-commit:
       stage_fixed: true
     typecheck:
       glob: "*.{ts,tsx}"
-      run: pnpm exec tsc -p tsconfig.base.json --noEmit
+      run: pnpm typecheck
     test-related:
       glob: "*.{ts,tsx}"
       run: pnpm exec vitest related {staged_files} --run --reporter=dot --passWithNoTests
