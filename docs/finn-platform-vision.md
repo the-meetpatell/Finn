@@ -1,9 +1,23 @@
-# Finn — Architecture & Security Plan
+# Finn — Platform Vision (long-term)
+
+> ⚠️ **STATUS: LONG-TERM VISION — NOT CURRENT SCOPE.**
+>
+> This document is the full-platform architecture (7 agents × 5 regions × autonomous money + tax). It is **superseded as the current build plan** by the v2.0 scope narrowing accepted on 2026-05-21.
+>
+> **Current scope (Phase 1) lives in [`finn-phase-1-product.md`](./finn-phase-1-product.md):** a read-only AI CFO for UAE SMEs that plugs into Zoho / Xero / QuickBooks + Lean. No money movement, no tax filing, UAE only.
+>
+> **The schedule for re-introducing the pieces below** lives in [`finn-roadmap.md`](./finn-roadmap.md). Every deferred capability in this document has a named return rung (Rung 2: AR collection. Rung 3: e-invoicing + Temporal + OPA + Vault+HSM. Rung 4: AP + treasury. Rung 5: multi-region + multi-entity + KSA / India / EU / SG).
+>
+> Read this doc to understand *where Finn is going*. Read `finn-phase-1-product.md` to understand *what is being built right now*.
+>
+> Design rationale for the narrowing: [`superpowers/specs/2026-05-21-finn-phase-1-narrowing-design.md`](./superpowers/specs/2026-05-21-finn-phase-1-narrowing-design.md).
+
+---
 
 **Author:** Lead Engineer / Security Architect
-**Plan version:** v1.1
+**Plan version:** v1.1 (superseded as current scope on 2026-05-21 by v2.0 narrowing)
 **Date:** 2026-05-21
-**Status:** v1.0 APPROVED with one revision (cloud provider GCP, not AWS). Phase 0 kickoff in progress. See `DEVLOG.md` for current state.
+**Status:** Long-term vision. Current scope = [`finn-phase-1-product.md`](./finn-phase-1-product.md).
 **Audience:** Founder (Finanshels), future CISO, future SOC 2 auditor, future engineering hires.
 
 ---

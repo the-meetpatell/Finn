@@ -4,7 +4,7 @@
 
 ## Plan section reference
 
-<!-- Reference finn-architecture-plan-v1.md sections this PR implements, e.g. "§4 RLS pattern" -->
+<!-- Reference docs/finn-phase-1-product.md sections this PR implements, e.g. "§3 LLM Tool Catalog". For long-term-vision context only, reference docs/finn-platform-vision.md. For the rung the change belongs to, reference docs/finn-roadmap.md (e.g. "Rung 1 scope"). -->
 
 ## AI involvement
 
@@ -21,9 +21,9 @@ Why each new dependency (if any) was added:
 - [ ] No hardcoded secrets / credentials / service-account JSON.
 - [ ] User input validated at boundaries (Zod).
 - [ ] SQL parameterised only (no raw concat).
-- [ ] Authorization via the policy engine; not application-coded.
+- [ ] Authorization via the inline TS authz module (Phase 1) — not application-coded. OPA returns at Rung 3.
 - [ ] If new agent capability: STRIDE threat model is in `docs/threat-models/`.
-- [ ] If touching `/policy/**`, `/banking/**`, `/tax/**`, `/audit/**`, `/services/identity/**`: two human reviewers requested.
+- [ ] If touching `/services/audit/**`, `/services/identity/**`, `/services/connectors/**`, `/services/cfo-orchestrator/**` (Phase 1 high-risk paths): two human reviewers requested.
 
 ## Test plan
 
