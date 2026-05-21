@@ -344,3 +344,34 @@ Lefthook hooks auto-installed via `pnpm install` post-install (`"prepare": "left
 ---
 
 *End of log. Append new entries below this line.*
+
+---
+
+## 2026-05-21-12 — `@lead-eng` — REFACTOR
+
+**Action:** v2.0 scope narrowing.
+
+After reviewing the v1.1 plan's surface area (7 agents × 5 regions × autonomous money + tax across a 12-service architecture), founder direction: narrow Finn to **one product, one wedge, one geography** before any meaningful code lands.
+
+**Phase 1 = read-only AI CFO for UAE SMEs that plugs into Zoho / Xero / QuickBooks + Lean (read-only bank feed).** No money movement, no tax filing, no bookkeeping replacement, no multi-region.
+
+Brainstorming + spec session captured in `docs/superpowers/specs/2026-05-21-finn-phase-1-narrowing-design.md` (committed in `bfe8100`).
+
+Refactor execution underway on branch `chore/v2-scope-narrowing`:
+
+- **Step 1 — Doc split (commit `3f33ae3`).** Renamed `finn-architecture-plan-v1.md` → `docs/finn-platform-vision.md` (preserves git history) with a banner marking it as long-term vision, not current scope. Added authoritative new docs: `docs/finn-phase-1-product.md` (the narrow Phase 1 spec) and `docs/finn-roadmap.md` (the rung ladder + return-rung registry for every deferred v1.1 capability). Updated `README.md`, `CONTRIBUTING.md`, and `.github/pull_request_template.md` to reference the new authoritative docs and the Phase 1 high-risk paths.
+- **Step 2 — ADR refactor (commit `70bd649`).** Added ADR-017 (Cloud Tasks at Phase 1, Temporal at Rung 3), ADR-018 (inline TS authz at Phase 1, OPA at Rung 3), ADR-019 (UAE single-region at Phase 1, multi-region at Rung 5), ADR-020 (read-only + plug into accounting, ledger-as-write does not return), ADR-021 (deterministic numbers + LLM narrative as trust contract). Marked ADR-003, ADR-004, ADR-008 as superseded (in part) for Phase 1 with forward-links and banners pointing at the new ADRs; the superseded ADRs retain content verbatim as their Rung-3/Rung-5 return-state design.
+- **Steps 4+5 — Destructive deletes (pending).** `services/ledger`, `services/books-agent`, `services/policy-engine`, `prompts/books`, `docs/threat-models/ledger.md`, `docs/threat-models/policy-engine.md`. Threat-model content moved to `docs/finn-platform-vision.md` appendix before deletion. Recoverable via git history if needed.
+- **Step 6 — New service skeletons (pending).** `services/connectors`, `services/finance-graph`, `services/insights`, `services/notify`, `services/document`, `services/api-gateway`.
+- **Step 7 — `packages/types` prune (pending).** Move `Ledger`, `JournalEntry-as-write`, `Payment`, `Filing`, `Approval` types to `@finn/types/vision` (preserved for future rungs, not exported by default).
+- **Step 8 — CI skeletons (pending).** Eval-harness (200-question gate, blocks merge on regression > threshold) and reconciliation test (Finn vs Zoho/Xero/QB ground truth, required for any connector change).
+- **Step 9 — Open PR (pending).** `chore: v2.0 scope narrowing — Phase 1 = read-only AI CFO`.
+
+**Out of scope for this refactor:**
+
+- Building the actual `connectors`, `finance-graph`, `insights`, or `cfo-orchestrator` tool catalog. Those are Rung 1 implementation work, sequenced after this refactor PR lands.
+- Resolving ADR-016 (UAE region selection between `me-central1` Doha and `me-central2` Dammam). Open question for founder; required before Rung 1 starts.
+
+**Hot rules carried through unchanged:** Phase 1 deletes the "no money without human" complexity (no money at Phase 1, full stop) but retains the principle, the per-tenant CMEK / crypto-shred PDPL posture, the append-only hash-chained audit, the RLS + adversarial cross-tenant CI gate, and the mandatory pre-commit hook set. The reduced surface area lowers blast radius; it does not lower the security bar.
+
+---
