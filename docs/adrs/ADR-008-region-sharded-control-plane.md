@@ -2,9 +2,11 @@
 
 | Field | Value |
 |---|---|
-| Status | Accepted |
+| Status | **Superseded (in part) for Phase 1** by [ADR-019](./ADR-019-uae-single-region-phase-1.md). Returns at Rung 5 (geo expansion) per [`docs/finn-roadmap.md`](../finn-roadmap.md). |
 | Date | 2026-05-21 |
 | Author | Lead Engineer |
+
+> **At Phase 1 Finn runs in exactly one GCP region — UAE.** No region-sharded stack, no cross-region control plane. See [ADR-019](./ADR-019-uae-single-region-phase-1.md) for rationale. The decision below is the **Rung 5 return state** — when we onboard the first non-UAE tenant, the design here applies verbatim.
 
 ## Decision
 

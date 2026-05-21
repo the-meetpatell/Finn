@@ -2,9 +2,11 @@
 
 | Field | Value |
 |---|---|
-| Status | Accepted |
+| Status | **Superseded (in part) for Phase 1** by [ADR-017](./ADR-017-cloud-tasks-phase-1.md). Returns at Rung 3 (e-invoicing) per [`docs/finn-roadmap.md`](../finn-roadmap.md). |
 | Date | 2026-05-21 |
 | Author | Lead Engineer |
+
+> **At Phase 1 (read-only AI CFO) we use Cloud Tasks + Cloud Scheduler, not Temporal.** See [ADR-017](./ADR-017-cloud-tasks-phase-1.md) for rationale. The decision below is the **Rung 3 return state** — when long-running, replayable filing workflows justify the operational overhead, the design here applies verbatim.
 
 ## Decision
 
