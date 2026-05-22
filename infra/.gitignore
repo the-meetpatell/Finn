@@ -1,0 +1,16 @@
+*.tfstate
+*.tfstate.*
+*.tfstate.backup
+crash.log
+crash.*.log
+
+.terraform/
+.terraform.lock.hcl.bak
+
+*.tfplan
+*.tfplan.binary
+
+terraform.tfvars
+*.auto.tfvars
+!terraform.tfvars.example
+!*.auto.tfvars.example
