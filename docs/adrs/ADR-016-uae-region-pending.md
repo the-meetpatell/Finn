@@ -2,7 +2,7 @@
 
 | Field | Value |
 |---|---|
-| Status | **PENDING founder decision** |
+| Status | **Accepted** |
 | Date | 2026-05-21 |
 | Author | Lead Engineer |
 | Depends on | ADR-007 (GCP cloud provider) |
@@ -34,3 +34,9 @@ GCP has no UAE region. The closest options are `me-central1` (Doha, Qatar), `me-
 ## Default for placeholder docs
 
 Where a default is needed before resolution, the privacy policy and DPA template use Option A language (Doha, consent-based cross-border PDPL framing). This default is replaced wholesale when the founder confirms.
+
+## Decision
+
+**Option A — `me-central1` (Doha, Qatar).** Accepted 2026-05-22.
+
+Rationale: lowest operational complexity, single-cloud GCP, GCC in-region equivalent acceptable under PDPL Articles 22–25 with explicit consent + cross-border safeguards already in the privacy policy template. Implemented by `docs/superpowers/plans/2026-05-22-rung-0-gcp-foundations.md` and recorded operationally in ADR-022 once the first `terraform apply` lands.
