@@ -1,0 +1,9 @@
+output "alloydb_instance_uri" { value = module.alloydb.instance_uri }
+output "alloydb_ip" { value = module.alloydb.ip_address }
+output "vpc_connector_name" { value = module.network.connector_name }
+output "runtime_service_accounts" { value = module.cloud_run_iam.runtime_service_accounts }
+output "gha_plan_sa_email" { value = module.wif.plan_sa_email }
+output "gha_apply_sa_email" { value = module.wif.apply_sa_email }
+output "wif_pool_name" { value = module.wif.pool_name }
+output "wif_provider_name" { value = module.wif.provider_name }
+output "kms_keyring_id" { value = module.kms.keyring_id }

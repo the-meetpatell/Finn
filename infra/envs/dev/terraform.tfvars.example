@@ -1,0 +1,6 @@
+# Copy to terraform.tfvars and fill in.
+project_id                = "finn-uae-dev-XXXXXX"
+project_number            = "123456789012"
+region                    = "me-central1"
+billing_account           = "0123AB-456789-CDEF01"
+budget_notification_email = "owner@finanshels.com"
