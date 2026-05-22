@@ -46,7 +46,8 @@
 }
 
 /* ---------- Base ---------- */
-html, body {
+html,
+body {
   background: var(--background);
   color: var(--foreground);
   -webkit-text-size-adjust: 100%;
@@ -55,23 +56,34 @@ html, body {
 }
 
 body {
-  font-family: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  font-family:
+    ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
   font-size: var(--text-fluid-base);
   line-height: 1.5;
   padding-left: var(--safe-left);
   padding-right: var(--safe-right);
 }
 
-html, body { overflow-x: hidden; }
+html,
+body {
+  overflow-x: hidden;
+}
 
 @media (pointer: coarse) {
-  button, [role="button"], a.btn, input, select, textarea {
+  button,
+  [role="button"],
+  a.btn,
+  input,
+  select,
+  textarea {
     min-height: 44px;
   }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  *, *::before, *::after {
+  *,
+  *::before,
+  *::after {
     animation-duration: 0.01ms !important;
     animation-iteration-count: 1 !important;
     transition-duration: 0.01ms !important;
