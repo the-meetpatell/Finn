@@ -1068,3 +1068,117 @@ Full ADRs live in `docs/adrs/`. Condensed log below.
 ---
 
 **PLAN v1.1 ACCEPTED. PHASE 0 KICKOFF IN PROGRESS — see `DEVLOG.md` for current state.**
+
+---
+
+## Appendix C — Archived Threat Models (Rung-3+ Return-State Reference)
+
+> The threat models below were originally written for the v1.1 `services/ledger` and `services/policy-engine`. Both services were deleted from the Phase 1 codebase as part of the v2.0 scope narrowing (see `docs/superpowers/specs/2026-05-21-finn-phase-1-narrowing-design.md`).
+>
+> The content is preserved here verbatim because:
+> - The OPA / policy-engine design returns at **Rung 3** (e-invoicing) per [`finn-roadmap.md`](./finn-roadmap.md). When it does, the threat model below applies.
+> - The double-entry ledger design does **not** return as a write service (Finn plugs into Zoho/Xero/QB), but the parsing / invariant logic informs Rung 2 connector write-back to external accounting (idempotency, balance checks, period awareness).
+
+### C.1 — `services/ledger` (archived Phase 0 threat model)
+
+**Phase:** Phase 0 (now archived; ledger is not in Phase 1 scope)
+**Owner:** Lead Engineer
+**Last reviewed:** 2026-05-21 (archived same day during v2.0 narrowing)
+
+**Scope.** Immutable double-entry ledger. Sole writer of journal entries. Enforces debit==credit invariant. Period locking. Reversal entries (never UPDATE — always a compensating entry).
+
+**Trust boundaries.**
+- services ↔ ledger (mTLS, gRPC).
+- ledger ↔ AlloyDB (RLS-enforced).
+- ledger ↔ audit (every post emits an audit event).
+- ledger ↔ policy-engine (consults for amount thresholds before posting).
+
+**STRIDE — Spoofing.**
+| Threat | Mitigation |
+|---|---|
+| Service posts to another tenant's ledger | RLS by `tenant_id`; `app.tenant_id` set per-tx; caller's mTLS-asserted tenant context |
+
+**STRIDE — Tampering.**
+| Threat | Mitigation |
+|---|---|
+| Modify a posted journal entry | Entries are append-only; reversals via compensating entry; UPDATE denied at DB role level |
+| Imbalanced entry posts (debit ≠ credit) | DB CHECK constraint on `sum(debit_minor) = sum(credit_minor)` per entry; application also validates; both must agree |
+| Backdated entry sneaks into a closed period | `Ledger.locked_until` enforced; entries with `posted_at < locked_until` rejected with explicit error |
+
+**STRIDE — Repudiation.**
+| Threat | Mitigation |
+|---|---|
+| Agent denies posting | Every post emits audit event with `created_by_agent` + workflow ID; Temporal history is independent witness |
+
+**STRIDE — Information disclosure.**
+| Threat | Mitigation |
+|---|---|
+| Cross-tenant journal exposure | RLS + adversarial CI test (`tests/adversarial/cross-tenant.test.ts`) |
+| Sensitive memo leaks (e.g., payroll commentary) | Memos with the `sensitive=true` flag are field-encrypted with the per-tenant CMEK |
+
+**STRIDE — Denial of service.**
+| Threat | Mitigation |
+|---|---|
+| Flood of micro-postings inflates DB | Per-tenant write throttle; oversized batches paginated |
+
+**STRIDE — Elevation of privilege.**
+| Threat | Mitigation |
+|---|---|
+| Application code attempts UPDATE/DELETE on `journal_entries` | DB role lacks UPDATE/DELETE; CI asserts |
+| Posting bypasses policy check on amount | `post` RPC requires `decision_id` from policy-engine for amounts > tenant threshold |
+
+**Open issues (frozen state at archival):**
+- FX handling for multi-currency entries — was scheduled before first Books Agent. Now N/A; addressed at the connector adapter layer in Rung 2.
+- Period-locking workflow with auditor sign-off — N/A at Phase 1; revisit if a Phase-1.5 close-assist feature is added.
+
+### C.2 — `services/policy-engine` (archived Phase 0 threat model)
+
+**Phase:** Phase 0 (now archived; policy-engine as a separate OPA service is not in Phase 1 scope — returns at Rung 3 per [ADR-018](./adrs/ADR-018-inline-authz-phase-1.md))
+**Owner:** Lead Engineer
+**Last reviewed:** 2026-05-21 (archived same day during v2.0 narrowing)
+
+**Scope.** Authorises every side-effecting tool call from every agent and every privileged action from every user. Hosts OPA decision endpoints, approval lifecycle, dual-control workflow.
+
+**Trust boundaries.**
+- services ↔ policy-engine (mTLS, gRPC).
+- policy-engine ↔ Cloud Storage (read signed Rego bundles).
+- policy-engine ↔ AlloyDB (approval state).
+- policy-engine ↔ Cloud KMS (verify bundle signature).
+
+**STRIDE — Spoofing.**
+| Threat | Mitigation |
+|---|---|
+| Malicious agent claims another agent's identity | SPIFFE ID required; service identity asserted in mTLS cert |
+| Forged Rego bundle | Bundle signed by platform Cloud KMS key; load fails on signature mismatch |
+
+**STRIDE — Tampering.**
+| Threat | Mitigation |
+|---|---|
+| Modify a tenant's policy to weaken floor | Floor policy enforced as immutable platform layer; tenant overlays evaluated against floor and rejected if they would relax it |
+| Modify an in-flight approval to bypass dual-control | Approval state transitions are append-only events; current state derived; tampering attempts produce audit anomaly |
+| Race condition: two approvals to the same action treated as dual | Idempotency on `(tenant, action_id, approver_user)`; second approval by the same user is no-op |
+
+**STRIDE — Repudiation.**
+| Threat | Mitigation |
+|---|---|
+| Operator denies approving a payment | Approval recorded with WebAuthn assertion / TOTP timestamp; audit event includes signed_hash |
+
+**STRIDE — Information disclosure.**
+| Threat | Mitigation |
+|---|---|
+| Decision logs leak tenant secrets through policy input | Secrets never passed as policy input; PII redacted before logging |
+
+**STRIDE — Denial of service.**
+| Threat | Mitigation |
+|---|---|
+| Hot-path latency spike from bundle reload | Bundles loaded in background; old bundle kept active until verify succeeds; rollback on failure |
+| Floods of `decide` calls | Local in-process OPA library mode (no network); per-tenant rate limit if used as sidecar |
+
+**STRIDE — Elevation of privilege.**
+| Threat | Mitigation |
+|---|---|
+| Agent calls `decide` with attacker-controlled `actor` | Caller identity from mTLS SPIFFE ID overrides claimed actor; mismatch = audit + 403 |
+| Bypass policy-engine via direct service-to-service call | `banking`, `tax`, etc. require a `decision_id` parameter for every side-effecting RPC; absent or stale `decision_id` rejects |
+
+**Open issues (frozen state at archival):**
+- OPA sidecar vs in-process WASM trade-off — was scheduled for Phase 1. Now N/A at Phase 1 (inline TS per ADR-018); revisit at Rung 3 when OPA returns.

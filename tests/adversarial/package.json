@@ -11,8 +11,6 @@
     "@finn/types": "workspace:*",
     "@finn/audit-chain": "workspace:*",
     "@finn/audit": "workspace:*",
-    "@finn/policy-engine": "workspace:*",
-    "@finn/ledger": "workspace:*",
     "pino": "^9.0.0"
   }
 }

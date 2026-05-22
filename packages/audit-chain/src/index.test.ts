@@ -19,11 +19,11 @@ const wrongKey = 'c'.repeat(64);
 const makeEvent = (tenantId: TenantId, action: string): AuditEventInput => ({
   tenantId,
   ts: '2026-05-21T12:00:00.000Z',
-  actor: { type: 'agent', id: 'books-agent@v1' },
+  actor: { type: 'agent', id: 'cfo-orchestrator@v1' },
   action,
-  target: { type: 'journal_entry', id: randomUUID() },
+  target: { type: 'message', id: randomUUID() },
   payloadHash: '0'.repeat(64),
-  sourceService: 'ledger',
+  sourceService: 'cfo-orchestrator',
   requestId: randomUUID() as RequestId,
 });
 

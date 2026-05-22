@@ -72,36 +72,9 @@ export const SignedAuditEventSchema = AuditEventInputSchema.extend({
 });
 export type SignedAuditEvent = z.infer<typeof SignedAuditEventSchema>;
 
-// ---------- Policy decision contract ----------
-
-export const PolicyDecisionSchema = z.object({
-  decision: z.enum(['allow', 'require_approval', 'require_dual_approval', 'deny']),
-  reasons: z.array(z.string()),
-  requiredApproverRole: z.enum(['Owner', 'Admin', 'Finance Lead', 'Approver']).nullable(),
-  ttlSeconds: z.number().int().nonnegative(),
-  decisionId: z.string().min(1),
-});
-export type PolicyDecision = z.infer<typeof PolicyDecisionSchema>;
-
-export const PolicyInputSchema = z.object({
-  tenantId: TenantIdSchema,
-  actor: ActorSchema,
-  action: z.string().min(1),
-  resource: z
-    .object({
-      tenantId: TenantIdSchema,
-      amountMinor: z.number().int().nonnegative().optional(),
-      currency: z.string().length(3).optional(),
-    })
-    .passthrough(),
-  context: z.object({
-    time: z.string().datetime({ offset: true }),
-    userPresent: z.boolean(),
-    ipClass: z.enum(['internal', 'external', 'unknown']),
-    anomalySignals: z.array(z.string()).default([]),
-  }),
-});
-export type PolicyInput = z.infer<typeof PolicyInputSchema>;
+// Policy decision contracts moved to `@finn/types/vision` — see ADR-018:
+// Phase 1 uses inline TS authorization, not a shared cross-service policy
+// contract. PolicyDecision + PolicyInput return at Rung 3 (e-invoicing).
 
 // ---------- Health response ----------
 
