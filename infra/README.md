@@ -32,3 +32,18 @@ terraform apply plan.tfplan
 
 - PRs touching `infra/**` trigger `.github/workflows/infra-plan.yml` which runs `terraform plan` via WIF and posts the result as a PR comment.
 - Apply is run **manually from a maintainer's machine** until Rung 1 (deferred to a future plan that hardens CI applies).
+
+## GitHub repo settings required
+
+After the first `terraform apply`, set these in the repo's Settings → Secrets & variables → Actions:
+
+**Variables (non-sensitive):**
+- `GCP_PROJECT_ID` — from terraform output
+- `GCP_PROJECT_NUMBER` — from terraform output
+- `GCP_WIF_PROVIDER` — full resource name from terraform output `wif_provider_name`
+- `GCP_PLAN_SA_EMAIL` — terraform output `gha_plan_sa_email`
+- `GCP_STATE_BUCKET` — name of the GCS state bucket
+- `BUDGET_NOTIFICATION_EMAIL` — owner email
+
+**Secrets (sensitive):**
+- `GCP_BILLING_ACCOUNT` — billing account ID
